@@ -64,7 +64,7 @@ function formatVisitLog(request, mid, target) {
     `🆔 MID: ${mid}`,
     `🎯 FinalUrl: ${target.href}`,
     "",
-    "⚡ Powered by 141017",
+    "⚡ Powered by 1017",
   ].join("\n");
 }
 
