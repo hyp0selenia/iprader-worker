@@ -8,7 +8,7 @@ export default {
       return new Response("Not found", { status: 404 });
     }
 
-    // 只允许跳转到配置的 HTTPS 站点。保留原始路径和除 mid 外的查询参数。
+    // 只允许跳转到配置的 HTTPS 站点。
     let target;
     try {
       target = new URL(env.REDIRECT_ORIGIN);
@@ -21,7 +21,7 @@ export default {
 
     const mid = url.searchParams.get("mid") || "无";
     url.searchParams.delete("mid");
-    target.pathname = url.pathname;
+    target.pathname = `/file/${url.pathname.replace(/^\/+/, "")}`;
     target.search = url.search;
 
     ctx.waitUntil(sendToTelegram(env, formatVisitLog(request, mid, target)));

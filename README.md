@@ -1,6 +1,6 @@
 # iprader-worker
 
-Cloudflare Worker 记录访问日志并异步发送到 Telegram，然后返回 HTTP 302。跳转保留原路径和查询参数，`mid` 仅用于日志。
+Cloudflare Worker 记录访问日志并异步发送到 Telegram，然后返回 HTTP 302。跳转将去掉开头斜杠的原路径拼接到 `/file/` 后，并保留查询参数。`mid` 仅用于日志。
 
 ## Secret 绑定
 
