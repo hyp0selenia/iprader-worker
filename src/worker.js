@@ -15,7 +15,7 @@ export default {
     } catch {
       return new Response("Service unavailable", { status: 503 });
     }
-    if (target.protocol !== "https:" || target.href !== `${target.origin}/`) {
+    if (target.protocol !== "https:" || target.href !== `${target.origin}`) {
       return new Response("Service unavailable", { status: 503 });
     }
 
