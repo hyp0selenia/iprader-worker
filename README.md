@@ -6,9 +6,9 @@ Cloudflare Worker 记录访问日志并异步发送到 Telegram，然后返回 H
 
 | 名称 | 值 |
 | --- | --- |
-| `BOT_TOKEN` | 通过 Telegram BotFather 签发的新 Bot Token |
-| `CHAT_ID` | 接收访问日志的 Telegram 聊天 ID |
-| `REDIRECT_ORIGIN` | 跳转站点的 HTTPS 源地址，例如 `https://example.com` |
+| `BOT_TOKEN` | '1234567890:abcydsbcjscbooocsomdsjccs' |
+| `CHAT_ID` | '9000000000' |
+| `REDIRECT_ORIGIN` | `https://example.com` |
 
 跳转地址会出现在浏览器收到的 `Location` 响应头中。三个绑定名在 `wrangler.jsonc` 中声明，值在 Cloudflare Worker 的 Secrets 中配置。
 
