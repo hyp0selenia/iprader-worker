@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "iprader-worker",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-28",
+  "secrets": {
+    "required": [
+      "BOT_TOKEN",
+      "CHAT_ID",
+      "REDIRECT_ORIGIN"
+    ]
+  }
+}
