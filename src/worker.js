@@ -4,9 +4,6 @@
 export default {
   fetch(request, env, ctx) {
     const url = new URL(request.url);
-    if (url.pathname === "/debug") {
-      return new Response("Not found", { status: 404 });
-    }
 
     // 只允许跳转到配置的 HTTPS 站点。
     let target;
@@ -82,11 +79,18 @@ async function sendToTelegram({ BOT_TOKEN, CHAT_ID }, text) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ chat_id: CHAT_ID, text, disable_web_page_preview: true }),
-      redirect: "error",
+      redirect: "manual",
     });
-    const { ok } = await response.json();
-    if (!response.ok || ok !== true) {
-      console.error("Telegram API request failed", { status: response.status });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.ok !== true) {
+      const description = typeof result?.description === "string"
+        ? result.description.replaceAll(BOT_TOKEN, "[redacted]")
+        : undefined;
+      console.error("Telegram API request failed", {
+        status: response.status,
+        errorCode: result?.error_code,
+        description,
+      });
     }
   } catch {
     console.error("Telegram request failed");
